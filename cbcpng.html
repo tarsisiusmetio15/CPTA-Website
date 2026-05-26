@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christian Brethren Churches of Papua New Guinea Inc.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Raleway:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1a4a2e;
+    --forest-deep: #0f2e1b;
+    --forest-mid: #2d6b44;
+    --leaf: #3a8a57;
+    --gold: #c9a227;
+    --gold-light: #e8bb3a;
+    --cream: #f8f4ec;
+    --warm-white: #fdfaf4;
+    --text-dark: #1c1c1c;
+    --text-mid: #3d3d3d;
+    --text-light: #6b6b6b;
+    --border: rgba(26,74,46,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Crimson Pro', serif;
+    background: var(--warm-white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── TOP BAR ─── */
+  .topbar {
+    background: var(--forest-deep);
+    color: rgba(255,255,255,0.75);
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 6px 0;
+  }
+  .topbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .topbar a { color: rgba(255,255,255,0.75); text-decoration: none; transition: color .2s; }
+  .topbar a:hover { color: var(--gold-light); }
+  .topbar-left { display: flex; gap: 20px; align-items: center; }
+  .topbar-right { display: flex; gap: 16px; align-items: center; }
+  .topbar-sep { opacity: 0.3; }
+
+  /* ─── HEADER ─── */
+  header {
+    background: white;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 90px;
+  }
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: inherit;
+    flex-shrink: 0;
+  }
+  .logo-emblem {
+    width: 70px;
+    height: 70px;
+    background: var(--forest);
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .logo-emblem svg { width: 42px; height: 42px; }
+  .logo-text h1 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--forest);
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  .logo-text p {
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.82rem;
+    color: var(--text-light);
+    font-style: italic;
+    margin-top: 2px;
+  }
+  .header-verse {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+    padding: 8px 14px;
+    border-radius: 0 6px 6px 0;
+    flex-shrink: 0;
+  }
+  .header-verse .icon { font-size: 1.5rem; }
+  .header-verse blockquote {
+    font-size: 0.78rem;
+    color: var(--text-mid);
+    font-style: italic;
+    line-height: 1.4;
+  }
+  .header-verse cite {
+    display: block;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    font-style: normal;
+    color: var(--forest);
+    margin-top: 3px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    background: var(--forest);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 0;
+  }
+  .nav-links > li { position: relative; }
+  .nav-links > li > a {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.88);
+    text-decoration: none;
+    padding: 16px 16px;
+    display: block;
+    transition: all .2s;
+    position: relative;
+  }
+  .nav-links > li > a.active,
+  .nav-links > li > a:hover { background: var(--forest-mid); color: white; }
+  .nav-links > li > a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+  }
+  .nav-donate {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: var(--forest-deep) !important;
+    padding: 10px 22px !important;
+    border-radius: 4px;
+    margin: 8px 0;
+    transition: background .2s !important;
+  }
+  .nav-donate:hover { background: var(--gold-light) !important; color: var(--forest-deep) !important; }
+
+  /* Dropdown */
+  .dropdown { display: none; position: absolute; top: 100%; left: 0; background: white; min-width: 200px; box-shadow: 0 8px 30px rgba(0,0,0,0.15); border-top: 3px solid var(--gold); z-index: 999; }
+  .nav-links > li:hover .dropdown { display: block; }
+  .dropdown a { display: block; padding: 10px 18px; font-family: 'Raleway', sans-serif; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-mid); text-decoration: none; transition: all .15s; border-bottom: 1px solid var(--border); }
+  .dropdown a:hover { background: var(--cream); color: var(--forest); padding-left: 24px; }
+
+  /* Hamburger */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 12px 0; }
+  .hamburger span { width: 24px; height: 2px; background: white; display: block; transition: .3s; }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    min-height: 560px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(135deg, rgba(15,46,27,0.88) 0%, rgba(26,74,46,0.65) 50%, rgba(0,0,0,0.3) 100%),
+      url('https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=1600&q=80') center/cover no-repeat;
+    animation: heroZoom 20s ease-in-out infinite alternate;
+  }
+  @keyframes heroZoom { from { transform: scale(1); } to { transform: scale(1.06); } }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, transparent 30%, rgba(0,0,0,0.3) 100%);
+  }
+  .hero-inner {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 24px;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 60px;
+    align-items: center;
+    width: 100%;
+  }
+  .hero-content { animation: fadeUp .9s ease both; }
+  @keyframes fadeUp { from { opacity:0; transform: translateY(30px); } to { opacity:1; transform: translateY(0); } }
+  .hero-eyebrow {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after { content: ''; flex: 1; height: 1px; background: var(--gold); max-width: 40px; }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .hero-title .line1 { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 400; font-style: italic; display: block; color: rgba(255,255,255,0.9); }
+  .hero-title .line2 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 700; display: block; color: white; letter-spacing: -0.01em; }
+  .hero-title .line3 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 600; font-style: italic; display: block; color: var(--gold-light); }
+  .hero-sub {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.85);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 8px;
+  }
+  .hero-verse {
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 32px;
+  }
+  .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: var(--forest-deep);
+    padding: 14px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all .25s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(201,162,39,0.4); }
+  .btn-outline {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: transparent;
+    color: white;
+    border: 2px solid rgba(255,255,255,0.5);
+    padding: 14px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all .25s;
+  }
+  .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.1); }
+  .hero-card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 32px 28px;
+    animation: fadeUp .9s .2s ease both;
+  }
+  .hero-card-label {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+  }
+  .hero-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 16px;
+  }
+  .hero-card-placeholder {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, var(--forest-mid), var(--forest-deep));
+    border-radius: 8px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+  }
+  .hero-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 16px; }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--gold-light); display: block; line-height: 1; }
+  .stat-lbl { font-family: 'Raleway', sans-serif; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.65); margin-top: 4px; }
+
+  /* ─── SECTION COMMONS ─── */
+  section { padding: 80px 0; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .section-tag {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--leaf);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .section-tag::before { content: ''; width: 28px; height: 2px; background: var(--gold); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 700;
+    color: var(--forest-deep);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .section-title em { font-style: italic; color: var(--forest-mid); }
+  .section-lead {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.1rem;
+    color: var(--text-mid);
+    line-height: 1.75;
+    max-width: 640px;
+  }
+  .divider {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--leaf));
+    margin: 20px 0;
+    border-radius: 2px;
+  }
+
+  /* ─── WHO WE ARE ─── */
+  .who-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .who-text { }
+  .who-text p {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.05rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+  .who-text strong { color: var(--forest); font-weight: 600; }
+  .btn-forest {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--forest);
+    color: white;
+    padding: 13px 24px;
+    border-radius: 4px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all .25s;
+  }
+  .btn-forest:hover { background: var(--forest-mid); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(26,74,46,0.3); }
+  .who-image {
+    position: relative;
+  }
+  .who-image-wrap {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    position: relative;
+  }
+  .who-image-placeholder {
+    width: 100%;
+    height: 380px;
+    background: linear-gradient(135deg, #2d6b44 0%, #1a4a2e 40%, #0f2e1b 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    color: white;
+    font-size: 4rem;
+  }
+  .who-image-placeholder p {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    opacity: 0.7;
+    padding: 0 24px;
+    text-align: center;
+  }
+  .who-badge {
+    position: absolute;
+    bottom: -20px;
+    left: -20px;
+    background: var(--gold);
+    color: var(--forest-deep);
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(201,162,39,0.4);
+  }
+  .who-badge strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+  }
+  .who-badge span {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ─── MINISTRIES ─── */
+  .ministries { background: var(--cream); }
+  .ministries-header { text-align: center; margin-bottom: 50px; }
+  .ministries-header .section-tag { justify-content: center; }
+  .ministries-header .section-lead { margin: 0 auto; text-align: center; }
+  .ministries-header .divider { margin: 20px auto; }
+  .min-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .min-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    transition: all .3s;
+    position: relative;
+  }
+  .min-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.12); }
+  .min-card-img {
+    height: 160px;
+    background: linear-gradient(135deg, var(--forest-mid), var(--forest-deep));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .min-card-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.3) 100%);
+  }
+  .min-card-icon {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px; height: 50px;
+    background: var(--forest);
+    border: 3px solid white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    z-index: 2;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  .min-card-body { padding: 36px 20px 24px; text-align: center; }
+  .min-card-body h3 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--forest);
+    margin-bottom: 10px;
+  }
+  .min-card-body p {
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 1.65;
+  }
+
+  /* ─── VISION ─── */
+  .vision {
+    background: var(--forest-deep);
+    position: relative;
+    overflow: hidden;
+  }
+  .vision::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .vision-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    align-items: stretch;
+  }
+  .vision-col {
+    padding: 60px 40px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .vision-col:last-child { border-right: none; }
+  .vision-col h3 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .vision-col h3::before { content: ''; width: 20px; height: 2px; background: var(--gold); }
+  .vision-col p {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.8;
+  }
+  .vision-quote {
+    background: rgba(201,162,39,0.15);
+    border-left: 4px solid var(--gold);
+    padding: 28px 32px;
+    border-radius: 0 8px 8px 0;
+    margin-top: 24px;
+  }
+  .vision-quote blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: white;
+    line-height: 1.5;
+  }
+  .vision-quote cite {
+    display: block;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-top: 12px;
+  }
+  .vision-actions { display: flex; flex-direction: column; gap: 20px; }
+  .action-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 22px;
+    transition: all .25s;
+  }
+  .action-card:hover { background: rgba(255,255,255,0.12); }
+  .action-card-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .action-card-head .icon-circle {
+    width: 38px; height: 38px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .action-card-head h4 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: white;
+  }
+  .action-card p {
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.92rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+  .btn-gold-sm {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: var(--forest-deep);
+    padding: 9px 18px;
+    border-radius: 4px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all .2s;
+  }
+  .btn-gold-sm:hover { background: var(--gold-light); }
+
+  /* ─── NEWS & EVENTS ─── */
+  .news-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 40px;
+  }
+  .news-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px; }
+  .news-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    transition: all .3s;
+  }
+  .news-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); }
+  .news-card-img {
+    height: 220px;
+    background: linear-gradient(135deg, var(--forest-mid), var(--leaf));
+    display: flex; align-items: center; justify-content: center; font-size: 2.5rem;
+    position: relative;
+  }
+  .news-card.small .news-card-img { height: 140px; }
+  .news-date {
+    position: absolute;
+    top: 14px; left: 14px;
+    background: var(--gold);
+    color: var(--forest-deep);
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 3px;
+  }
+  .news-card-body { padding: 22px; }
+  .news-cat {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--leaf);
+    margin-bottom: 8px;
+  }
+  .news-card-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--forest-deep);
+    line-height: 1.35;
+    margin-bottom: 10px;
+  }
+  .news-card.small .news-card-body h3 { font-size: 1rem; }
+  .news-card-body p {
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 1.65;
+  }
+  .news-card.small .news-card-body p { display: none; }
+
+  /* ─── GALLERY ─── */
+  .gallery { background: var(--forest-deep); padding: 70px 0; }
+  .gallery-header { text-align: center; margin-bottom: 40px; }
+  .gallery-header .section-tag { justify-content: center; color: var(--gold-light); }
+  .gallery-header .section-tag::before { background: var(--gold-light); }
+  .gallery-header .section-title { color: white; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: 200px 200px;
+    gap: 8px;
+  }
+  .gallery-item {
+    background: linear-gradient(135deg, var(--forest-mid), var(--forest-deep));
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: all .3s;
+  }
+  .gallery-item:hover { opacity: 0.85; transform: scale(0.98); }
+  .gallery-item.wide { grid-column: span 2; }
+  .gallery-item.tall { grid-row: span 2; }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: rgba(26,74,46,0.85);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    opacity: 0; transition: .3s;
+    color: white; gap: 6px;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-overlay p { font-family: 'Raleway', sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* ─── CONTACT ─── */
+  .contact-bg { background: var(--cream); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--forest-deep);
+    margin-bottom: 16px;
+  }
+  .contact-info p {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.05rem;
+    color: var(--text-mid);
+    line-height: 1.75;
+    margin-bottom: 28px;
+  }
+  .contact-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding: 16px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  .contact-detail .icon-wrap {
+    width: 40px; height: 40px;
+    background: var(--forest);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .contact-detail div strong {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--forest);
+    display: block;
+    margin-bottom: 3px;
+  }
+  .contact-detail div span {
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.97rem;
+    color: var(--text-mid);
+  }
+  .social-links { display: flex; gap: 12px; margin-top: 24px; }
+  .social-btn {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: all .25s;
+  }
+  .social-fb { background: #1877f2; color: white; }
+  .social-yt { background: #ff0000; color: white; }
+  .social-wa { background: #25d366; color: white; }
+  .social-btn:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.25); }
+  /* Form */
+  .contact-form { background: white; padding: 36px; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+  .contact-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--forest-deep);
+    margin-bottom: 24px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--forest);
+    margin-bottom: 7px;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    color: var(--text-dark);
+    background: var(--warm-white);
+    transition: border-color .2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--forest-mid); }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .btn-submit {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--forest);
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    transition: all .25s;
+  }
+  .btn-submit:hover { background: var(--forest-mid); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--forest-deep);
+    color: rgba(255,255,255,0.8);
+    padding: 60px 0 0;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+  .footer-brand .logo-text h1 { color: white; }
+  .footer-brand .logo-text p { color: rgba(255,255,255,0.5); }
+  .footer-brand > p {
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.75;
+    margin: 16px 0;
+  }
+  .footer-col h4 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 9px; }
+  .footer-links a {
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    transition: color .2s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .footer-links a::before { content: '›'; color: var(--gold); font-size: 1.1rem; }
+  .footer-links a:hover { color: white; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-bottom p {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.04em;
+  }
+
+  /* ─── MOBILE NAV ─── */
+  .mobile-menu {
+    display: none;
+    background: var(--forest-deep);
+    padding: 20px 24px;
+  }
+  .mobile-menu.open { display: block; }
+  .mobile-menu a {
+    display: block;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    transition: color .2s;
+  }
+  .mobile-menu a:hover { color: var(--gold-light); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-card { display: none; }
+    .min-grid { grid-template-columns: repeat(2,1fr); }
+    .who-grid { grid-template-columns: 1fr; }
+    .vision-inner { grid-template-columns: 1fr; }
+    .vision-col { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .vision-col:last-child { border-bottom: none; }
+    .news-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-grid { grid-template-columns: repeat(3,1fr); grid-template-rows: auto; }
+    .gallery-item.wide, .gallery-item.tall { grid-column: auto; grid-row: auto; }
+  }
+
+  @media (max-width: 768px) {
+    .topbar-inner { flex-direction: column; gap: 4px; }
+    .header-verse { display: none; }
+    .header-inner { height: 70px; }
+    .logo-emblem { width: 55px; height: 55px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-donate { display: none; }
+    .hero-inner { padding: 50px 24px; }
+    .hero-buttons { flex-direction: column; }
+    .min-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2,1fr); }
+    .news-grid { grid-template-columns: 1fr; }
+    section { padding: 55px 0; }
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+  .reveal-delay-4 { transition-delay: .4s; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <a href="tel:+6757320 7324">📞 +675 7320 7324</a>
+      <span class="topbar-sep">|</span>
+      <a href="mailto:info@cbcpng.org.pg">✉ info@cbcpng.org.pg</a>
+      <span class="topbar-sep">|</span>
+      <span>Wewak Hill, East Sepik Province, Papua New Guinea</span>
+    </div>
+    <div class="topbar-right">
+      <a href="#" aria-label="Facebook">Facebook</a>
+      <a href="#" aria-label="YouTube">YouTube</a>
+      <a href="#" aria-label="WhatsApp">WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner container">
+    <a class="logo-wrap" href="#">
+      <div class="logo-emblem">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cross -->
+          <rect x="45" y="12" width="10" height="50" rx="2" fill="white"/>
+          <rect x="28" y="25" width="44" height="10" rx="2" fill="white"/>
+          <!-- Book -->
+          <rect x="22" y="65" width="56" height="22" rx="3" fill="rgba(255,255,255,0.3)" stroke="white" stroke-width="2"/>
+          <line x1="50" y1="65" x2="50" y2="87" stroke="white" stroke-width="1.5"/>
+          <line x1="28" y1="71" x2="48" y2="71" stroke="white" stroke-width="1.5"/>
+          <line x1="28" y1="76" x2="48" y2="76" stroke="white" stroke-width="1.5"/>
+          <line x1="52" y1="71" x2="72" y2="71" stroke="white" stroke-width="1.5"/>
+          <line x1="52" y1="76" x2="72" y2="76" stroke="white" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <h1>Christian Brethren Churches<br>of Papua New Guinea Inc.</h1>
+        <p>Headquartered in Wewak Hill, East Sepik Province</p>
+      </div>
+    </a>
+    <div class="header-verse">
+      <div class="icon">📖</div>
+      <blockquote>
+        "Your word is a lamp to my feet<br>and a light to my path."
+        <cite>Psalm 119:105</cite>
+      </blockquote>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner container">
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li>
+        <a href="#about">About Us ▾</a>
+        <div class="dropdown">
+          <a href="#">Who We Are</a>
+          <a href="#">Our History</a>
+          <a href="#">Leadership</a>
+          <a href="#">Vision & Mission</a>
+        </div>
+      </li>
+      <li>
+        <a href="#faith">Our Faith ▾</a>
+        <div class="dropdown">
+          <a href="#">Statement of Faith</a>
+          <a href="#">Beliefs</a>
+          <a href="#">Doctrines</a>
+        </div>
+      </li>
+      <li>
+        <a href="#ministries">Ministries ▾</a>
+        <div class="dropdown">
+          <a href="#">Evangelism</a>
+          <a href="#">Discipleship</a>
+          <a href="#">Community Outreach</a>
+          <a href="#">Missions</a>
+        </div>
+      </li>
+      <li>
+        <a href="#missions">Missions ▾</a>
+        <div class="dropdown">
+          <a href="#">Mission Works</a>
+          <a href="#">Church Planting</a>
+          <a href="#">Support a Mission</a>
+        </div>
+      </li>
+      <li>
+        <a href="#">Resources ▾</a>
+        <div class="dropdown">
+          <a href="#">Sermons</a>
+          <a href="#">Bible Studies</a>
+          <a href="#">Downloads</a>
+        </div>
+      </li>
+      <li><a href="#news">News & Events</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-donate">Donate</a>
+    <div class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#">Home</a>
+    <a href="#about">About Us</a>
+    <a href="#faith">Our Faith</a>
+    <a href="#ministries">Ministries</a>
+    <a href="#missions">Missions</a>
+    <a href="#">Resources</a>
+    <a href="#news">News & Events</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" style="color:var(--gold-light);margin-top:8px">🤲 Donate Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Papua New Guinea</div>
+      <h2 class="hero-title">
+        <span class="line1">Proclaiming</span>
+        <span class="line2">Christ. Building</span>
+        <span class="line3">Communities.</span>
+      </h2>
+      <p class="hero-sub">Transforming Lives Across Papua New Guinea</p>
+      <p class="hero-verse">"Go therefore and make disciples of all nations." — Matthew 28:19</p>
+      <div class="hero-buttons">
+        <a href="#about" class="btn-primary">Learn About Us →</a>
+        <a href="#ministries" class="btn-outline">Our Ministries</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-label">📸 Our Community</div>
+      <div class="hero-card-placeholder">🌿</div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">50+</span>
+          <span class="stat-lbl">Churches</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">PNG</span>
+          <span class="stat-lbl">Nation Wide</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">1000+</span>
+          <span class="stat-lbl">Members</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE ARE -->
+<section id="about">
+  <div class="container">
+    <div class="who-grid">
+      <div class="who-text">
+        <div class="section-tag reveal">Who We Are</div>
+        <h2 class="section-title reveal reveal-delay-1">A Bible-Believing,<br><em>Christ-Centred Fellowship</em></h2>
+        <div class="divider reveal reveal-delay-2"></div>
+        <p class="reveal reveal-delay-2">
+          <strong>The Christian Brethren Churches of Papua New Guinea Inc.</strong> is a Bible-believing, Christ-centred fellowship committed to spreading the Gospel of our Lord Jesus Christ and serving communities through faith, love, and practical outreach.
+        </p>
+        <p class="reveal reveal-delay-3">
+          Our mission is to glorify God by making disciples, strengthening churches, and transforming lives across our nation. Rooted in Scripture and guided by the Holy Spirit, we stand as a beacon of hope and truth throughout Papua New Guinea.
+        </p>
+        <a href="#" class="btn-forest reveal reveal-delay-3">Learn More About Us →</a>
+      </div>
+      <div class="who-image reveal reveal-delay-2">
+        <div class="who-image-wrap">
+          <div class="who-image-placeholder">
+            ✝️
+            <p>"Faith, Love & Practical Outreach<br>across Papua New Guinea"</p>
+          </div>
+        </div>
+        <div class="who-badge">
+          <strong>Est.</strong>
+          <span>PNG</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR MINISTRIES -->
+<section class="ministries" id="ministries">
+  <div class="container">
+    <div class="ministries-header">
+      <div class="section-tag">Our Ministries</div>
+      <h2 class="section-title">Serving God, <em>Serving People</em></h2>
+      <div class="divider"></div>
+      <p class="section-lead">We are committed to four pillars of ministry that bring the love of Christ to every corner of Papua New Guinea.</p>
+    </div>
+    <div class="min-grid">
+      <div class="min-card reveal">
+        <div class="min-card-img" style="background:linear-gradient(135deg,#2d6b44,#1a4a2e)">
+          <div class="min-card-icon">✝️</div>
+        </div>
+        <div class="min-card-body">
+          <h3>Evangelism</h3>
+          <p>Sharing the Good News of Jesus Christ and reaching the lost with the hope of the Gospel across every province.</p>
+        </div>
+      </div>
+      <div class="min-card reveal reveal-delay-1">
+        <div class="min-card-img" style="background:linear-gradient(135deg,#3a5a8a,#1a3a5e)">
+          <div class="min-card-icon">👥</div>
+        </div>
+        <div class="min-card-body">
+          <h3>Discipleship</h3>
+          <p>Training and equipping believers through the Word of God for spiritual growth, maturity, and service.</p>
+        </div>
+      </div>
+      <div class="min-card reveal reveal-delay-2">
+        <div class="min-card-img" style="background:linear-gradient(135deg,#7a4a2a,#4a2a10)">
+          <div class="min-card-icon">🤝</div>
+        </div>
+        <div class="min-card-body">
+          <h3>Community Outreach</h3>
+          <p>Demonstrating Christ's love through service, education, and care for our communities and the vulnerable.</p>
+        </div>
+      </div>
+      <div class="min-card reveal reveal-delay-3">
+        <div class="min-card-img" style="background:linear-gradient(135deg,#3a7a44,#1a5a2e)">
+          <div class="min-card-icon">🌍</div>
+        </div>
+        <div class="min-card-body">
+          <h3>Missions</h3>
+          <p>Supporting mission works and church planting across Papua New Guinea and beyond for God's glory.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION / QUOTE / GET INVOLVED -->
+<section class="vision" id="missions">
+  <div class="container">
+    <div class="vision-inner">
+      <div class="vision-col">
+        <h3>Our Vision</h3>
+        <p>To see a nation transformed by the power of the Gospel, where every believer is faithful, every church is strong, and every community experiences Christ's love throughout Papua New Guinea.</p>
+        <div class="vision-quote">
+          <blockquote>"For we walk by faith, not by sight."</blockquote>
+          <cite>— 2 Corinthians 5:7</cite>
+        </div>
+      </div>
+      <div class="vision-col">
+        <h3>Our Mission</h3>
+        <p>We glorify God by making disciples of all nations, strengthening local churches, and transforming lives through the Gospel of Jesus Christ. We believe in the power of the Word, the work of the Spirit, and the witness of the Church.</p>
+        <br>
+        <h3 style="margin-top:8px">Our Values</h3>
+        <p style="margin-top:8px">Scripture · Prayer · Unity · Faithfulness · Compassion · Excellence in Ministry · Love for God and Neighbour.</p>
+      </div>
+      <div class="vision-col">
+        <h3>Get Involved</h3>
+        <div class="vision-actions">
+          <div class="action-card">
+            <div class="action-card-head">
+              <div class="icon-circle">🤲</div>
+              <h4>Get Involved</h4>
+            </div>
+            <p>There are many ways you can partner with us in this mission. Join us in prayer, serve in ministry, or give to support the work.</p>
+            <a href="#contact" class="btn-gold-sm">Get Involved</a>
+          </div>
+          <div class="action-card">
+            <div class="action-card-head">
+              <div class="icon-circle">🎁</div>
+              <h4>Support the Mission</h4>
+            </div>
+            <p>Your generosity helps us reach more people, plant more churches, and make a lasting impact for God's kingdom.</p>
+            <a href="#contact" class="btn-gold-sm">Donate Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS & EVENTS -->
+<section id="news">
+  <div class="container">
+    <div class="news-header">
+      <div>
+        <div class="section-tag">Latest</div>
+        <h2 class="section-title">News & <em>Events</em></h2>
+      </div>
+      <a href="#" class="btn-forest">View All →</a>
+    </div>
+    <div class="news-grid">
+      <div class="news-card reveal">
+        <div class="news-card-img" style="background:linear-gradient(135deg,#2d6b44,#0f2e1b)">
+          🌿
+          <div class="news-date">May 2026</div>
+        </div>
+        <div class="news-card-body">
+          <div class="news-cat">Announcements</div>
+          <h3>Annual General Assembly – Wewak Hill 2026</h3>
+          <p>The Christian Brethren Churches of PNG will hold their Annual General Assembly at the Wewak Hill headquarters. All church leaders and delegates are encouraged to attend this important gathering.</p>
+        </div>
+      </div>
+      <div class="news-card small reveal reveal-delay-1">
+        <div class="news-card-img" style="background:linear-gradient(135deg,#3a5a8a,#1a3a5e)">
+          📖
+          <div class="news-date">Apr 2026</div>
+        </div>
+        <div class="news-card-body">
+          <div class="news-cat">Discipleship</div>
+          <h3>Bible Training Camp – East Sepik</h3>
+        </div>
+      </div>
+      <div class="news-card small reveal reveal-delay-2">
+        <div class="news-card-img" style="background:linear-gradient(135deg,#7a4a2a,#4a2a10)">
+          🤝
+          <div class="news-date">Mar 2026</div>
+        </div>
+        <div class="news-card-body">
+          <div class="news-cat">Outreach</div>
+          <h3>Community Medical Mission – Remote Villages</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="gallery-header">
+      <div class="section-tag">Gallery</div>
+      <h2 class="section-title" style="color:white">Moments of <em style="color:var(--gold-light)">Grace</em></h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item wide" style="background:linear-gradient(135deg,#2d6b44,#0f2e1b)">🙏
+        <div class="gallery-overlay"><span>🔍</span><p>Worship Service</p></div>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#3a5a8a,#1a3a5e)">📖
+        <div class="gallery-overlay"><span>🔍</span><p>Bible Study</p></div>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#7a4a2a,#4a2a10)">✝️
+        <div class="gallery-overlay"><span>🔍</span><p>Baptism</p></div>
+      </div>
+      <div class="gallery-item tall" style="background:linear-gradient(135deg,#3a7a44,#1a5a2e)">🌿
+        <div class="gallery-overlay"><span>🔍</span><p>Community</p></div>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#5a3a8a,#3a1a5e)">🎵
+        <div class="gallery-overlay"><span>🔍</span><p>Praise</p></div>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#4a7a2a,#2a5a10)">🌍
+        <div class="gallery-overlay"><span>🔍</span><p>Missions</p></div>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#8a6a2a,#5a4a10)">👨‍👩‍👧‍👦
+        <div class="gallery-overlay"><span>🔍</span><p>Families</p></div>
+      </div>
+      <div class="gallery-item wide" style="background:linear-gradient(135deg,#2a6a8a,#1a4a5e)">🏫
+        <div class="gallery-overlay"><span>🔍</span><p>Education</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-bg" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="section-tag reveal">Get In Touch</div>
+        <h3 class="reveal reveal-delay-1">Connect With <em>Our Church</em></h3>
+        <div class="divider reveal reveal-delay-2"></div>
+        <p class="reveal reveal-delay-2">We'd love to hear from you. Whether you have a question, want to get involved, or simply want to know more about our ministry, please reach out to us.</p>
+
+        <div class="contact-detail reveal reveal-delay-2">
+          <div class="icon-wrap">📍</div>
+          <div>
+            <strong>Address</strong>
+            <span>Wewak Hill, East Sepik Province<br>Papua New Guinea</span>
+          </div>
+        </div>
+        <div class="contact-detail reveal reveal-delay-3">
+          <div class="icon-wrap">📞</div>
+          <div>
+            <strong>Phone</strong>
+            <span>+675 7320 7324</span>
+          </div>
+        </div>
+        <div class="contact-detail reveal reveal-delay-3">
+          <div class="icon-wrap">✉️</div>
+          <div>
+            <strong>Email</strong>
+            <span>info@cbcpng.org.pg</span>
+          </div>
+        </div>
+        <div class="contact-detail reveal reveal-delay-4">
+          <div class="icon-wrap">🌐</div>
+          <div>
+            <strong>Website</strong>
+            <span>www.cbcpng.org.pg</span>
+          </div>
+        </div>
+
+        <div class="social-links reveal reveal-delay-4">
+          <a href="#" class="social-btn social-fb" aria-label="Facebook">f</a>
+          <a href="#" class="social-btn social-yt" aria-label="YouTube">▶</a>
+          <a href="#" class="social-btn social-wa" aria-label="WhatsApp">✓</a>
+        </div>
+      </div>
+      <div class="contact-form reveal reveal-delay-2">
+        <h3>Send Us a Message</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="John">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Doe">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <select>
+            <option>General Inquiry</option>
+            <option>Ministry Information</option>
+            <option>Donation / Support</option>
+            <option>Prayer Request</option>
+            <option>Church Partnership</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Message</label>
+          <textarea placeholder="Write your message here..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="handleSubmit(event)">Send Message ✉</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-wrap" style="text-decoration:none;display:flex;align-items:center;gap:12px;margin-bottom:14px">
+          <div class="logo-emblem" style="width:55px;height:55px">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" width="34" height="34">
+              <rect x="45" y="12" width="10" height="50" rx="2" fill="white"/>
+              <rect x="28" y="25" width="44" height="10" rx="2" fill="white"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <h1>CBCPNG Inc.</h1>
+            <p>Wewak Hill, East Sepik Province</p>
+          </div>
+        </div>
+        <p>A Bible-believing, Christ-centred fellowship committed to spreading the Gospel and transforming lives across Papua New Guinea through faith, love, and practical outreach.</p>
+        <div style="display:flex;gap:10px;margin-top:16px">
+          <a href="#" class="social-btn social-fb" style="width:36px;height:36px;font-size:0.9rem">f</a>
+          <a href="#" class="social-btn social-yt" style="width:36px;height:36px;font-size:0.9rem">▶</a>
+          <a href="#" class="social-btn social-wa" style="width:36px;height:36px;font-size:0.9rem">✓</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Faith</a></li>
+          <li><a href="#">Ministries</a></li>
+          <li><a href="#">Missions</a></li>
+          <li><a href="#">News & Events</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ministries</h4>
+        <ul class="footer-links">
+          <li><a href="#">Evangelism</a></li>
+          <li><a href="#">Discipleship</a></li>
+          <li><a href="#">Community Outreach</a></li>
+          <li><a href="#">Church Planting</a></li>
+          <li><a href="#">Youth Ministry</a></li>
+          <li><a href="#">Women's Ministry</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul class="footer-links" style="list-style:none">
+          <li style="margin-bottom:10px;color:rgba(255,255,255,0.65);font-family:'Crimson Pro',serif;font-size:0.95rem">📍 Wewak Hill, East Sepik Province, PNG</li>
+          <li style="margin-bottom:10px;color:rgba(255,255,255,0.65);font-family:'Crimson Pro',serif;font-size:0.95rem">📞 +675 7320 7324</li>
+          <li style="margin-bottom:10px;color:rgba(255,255,255,0.65);font-family:'Crimson Pro',serif;font-size:0.95rem">✉ info@cbcpng.org.pg</li>
+          <li style="color:rgba(255,255,255,0.65);font-family:'Crimson Pro',serif;font-size:0.95rem">🌐 www.cbcpng.org.pg</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Christian Brethren Churches of Papua New Guinea Inc. All Rights Reserved.</p>
+      <p>Designed for God's Glory | Proclaiming Christ · Building Communities</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Sticky nav active
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links > li > a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current || (current === 'home' && a.getAttribute('href') === '#')) {
+        a.classList.add('active');
+      }
+    });
+  });
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target;
+    btn.textContent = '✅ Message Sent! God bless you.';
+    btn.style.background = '#2d6b44';
+    setTimeout(() => {
+      btn.textContent = 'Send Message ✉';
+      btn.style.background = '';
+    }, 3500);
+  }
+</script>
+</body>
+</html>
